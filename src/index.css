@@ -1,0 +1,129 @@
+/* Hallmark · shape: Product Bench (the working tracker first, then its parts one by one) · genre: modern-minimal · theme: custom · job: sign up · idea: "the page is the tracker: every claim is a control the visitor can use" · vibe: "obsidian hairlines, keyboard-fast, quiet engineering confidence"
+ * paper: oklch(14.1% 0.005 286) · accent: oklch(70% 0.135 252) · display: Plus Jakarta Sans · body: Plus Jakarta Sans · hero: two columns, head and early-access form left, the live issue list right · nav: translucent sticky bar, links centred, one white action · footer: one band, mark and links over a one-line preview note · imagery: the product, built · signature: the command menu working inside the hero's issue list
+ * axes: dark/geometric-sans/cool · posture: restrained, accent on focus, selection and progress only · surface: user-pinned canvas and card greys · copy: user brief · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V5 · weakest: S, an issue tracker reads like any dev tool; every section shows a Kestrel control working (status menu, command menu, PR merge, triage queue) instead of describing it */
+/* Hallmark · hero-review: folded into the finish review · finish-review: subagent · 8 findings · 7 resolved 1 partial (the Linear likeness stays by the client's brief; the hero list now proves the PR claim with a merge control) · gap: none */
+/* Hallmark · dismissed 29 · the sticky nav is translucent by the client's brief, a neutral veil with blur and no colour or glow behind it */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+@theme {
+  --color-*: initial;
+  --color-paper: #09090b;
+  --color-paper-2: #111113;
+  --color-paper-3: #141417;
+  --color-paper-4: #1b1b1f;
+  --color-ink: oklch(97.5% 0.003 286);
+  --color-ink-2: oklch(80% 0.008 286);
+  --color-muted: oklch(66% 0.012 286);
+  --color-rule: oklch(100% 0.003 286 / 0.1);
+  --color-rule-strong: oklch(100% 0.003 286 / 0.17);
+  --color-field: oklch(52% 0.01 286);
+  --color-highlight: oklch(100% 0.003 286 / 0.07);
+  --color-veil: oklch(14.1% 0.005 286 / 0.74);
+  --color-accent: oklch(70% 0.135 252);
+  --color-accent-strong: oklch(78% 0.11 252);
+  --color-accent-soft: oklch(70% 0.135 252 / 0.15);
+  --color-accent-ink: oklch(17% 0.03 255);
+  --color-focus: oklch(78% 0.12 252);
+  --color-primary: oklch(97.5% 0.003 286);
+  --color-primary-hover: oklch(85% 0.014 255);
+  --color-primary-ink: oklch(15% 0.005 286);
+  --color-amber: oklch(81% 0.13 78);
+  --color-green: oklch(75% 0.13 155);
+  --color-red: oklch(70% 0.16 27);
+  --color-error: oklch(72% 0.15 25);
+  --color-success: oklch(75% 0.13 155);
+
+  --font-*: initial;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-md: 1rem;
+  --text-md--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.2;
+  --text-lead: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-title: clamp(1.125rem, 0.5vw + 0.95rem, 1.375rem);
+  --text-title--line-height: 1.3;
+  --text-figure: clamp(2.5rem, 2vw + 1.75rem, 3.5rem);
+  --text-figure--line-height: 1;
+  --text-section: clamp(2.25rem, 2.2vw + 1.4rem, 3.25rem);
+  --text-section--line-height: 1.08;
+  --text-display: clamp(2.5rem, 3.2vw + 1.2rem, 4rem);
+  --text-display--line-height: 1.04;
+
+  --tracking-display: -0.035em;
+  --tracking-section: -0.028em;
+  --tracking-title: -0.012em;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* An elevated panel: card grey, hairline edge, a faint light along the top. */
+@utility surface {
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  box-shadow: inset 0 1px 0 0 var(--color-highlight);
+}
+
+@utility surface-raised {
+  background-color: var(--color-paper-3);
+  border: 1px solid var(--color-rule-strong);
+  box-shadow: inset 0 1px 0 0 var(--color-highlight), 0 24px 48px -16px var(--color-veil);
+}
+
+/* Compact app controls inside the product keep a 44px hit area. */
+@utility hit {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    color-scheme: dark;
+  }
+  ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+  summary {
+    list-style: none;
+  }
+  details:not([open]) > :not(summary) {
+    display: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
